@@ -11,8 +11,7 @@ O sistema permite que tutores consultem serviços, gerenciem seus animais de est
 - **Estilização:** Tailwind CSS v4
 - **Roteamento:** React Router DOM
 - **Comunicação HTTP:** Axios (com interceptors JWT)
-- **Back-end Integrado:** [HoraDoPet-Backend (Render)](https://horadopet-backend.onrender.com)
-
+- 
 ---
 
 ## ✨ Funcionalidades Principais
