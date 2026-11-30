@@ -3,10 +3,18 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import servicosMock from "../mocks/servicos.json";
 
+
 export default function Home() {
   const [activeSection, setActiveSection] = useState("home");
+  const [contatoForm, setContatoForm] = useState({ nome: "", email: "", mensagem: "" });
+  const [contatoEnviado, setContatoEnviado] = useState(false);
 
-  // Atualiza qual link fica escuro na Navbar conforme a rolagem (igual ao seu Figma)
+  const handleContatoSubmit = (e) => {
+    e.preventDefault();
+    setContatoEnviado(true);
+    setContatoForm({ nome: "", email: "", mensagem: "" });
+  };
+
   useEffect(() => {
     const sections = ["home", "servicos", "sobre", "contato"];
     const handleScroll = () => {
@@ -151,9 +159,102 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      {/* 4. SEÇÃO FORMULÁRIO DE CONTATO */}
+      <section id="contato" className="bg-[#F8FAFC] py-20 px-6 md:px-10 border-t border-slate-100">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          {/* Texto à esquerda */}
+          <div className="md:col-span-5 space-y-4">
+            <h2 className="font-display text-3xl md:text-4xl font-extrabold text-pet-dark">
+              Fale Conosco
+            </h2>
+            <p className="text-sm md:text-base font-medium text-slate-600 leading-relaxed">
+              Ficou com alguma dúvida sobre exames, cirurgias ou horários de atendimento em Piedade? Envie uma mensagem para nossa equipe.
+            </p>
+            <div className="pt-2 space-y-1 text-sm font-bold text-pet-dark">
+              <p>📍 Av. Bernardo Vieira de Melo — Piedade</p>
+              <p>📞 (81) 99999-0000</p>
+            </div>
+          </div>
 
-      {/* 4. RODAPÉ CONTATO (Complementado mantendo a barra verde-esmeralda do Figma) */}
-      <footer id="contato" className="w-full bg-pet-teal text-white mt-auto">
+          {/* Card do formulário à direita */}
+          <div className="md:col-span-7 bg-pet-dark p-3.5 rounded-[28px] shadow-sm">
+            <div className="bg-white rounded-[20px] p-6 md:p-8">
+              {contatoEnviado ? (
+                <div className="py-10 text-center space-y-4">
+                  <p className="text-lg font-extrabold text-pet-teal">
+                    Mensagem enviada com sucesso!
+                  </p>
+                  <p className="text-sm text-slate-600">
+                    Nossa recepção em Piedade responderá em breve no seu e-mail.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setContatoEnviado(false)}
+                    className="px-6 py-2.5 rounded-xl bg-pet-dark text-white font-bold text-xs cursor-pointer"
+                  >
+                    Enviar outra mensagem
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleContatoSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-extrabold text-pet-dark uppercase mb-1">
+                        Seu Nome
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={contatoForm.nome}
+                        onChange={(e) => setContatoForm({ ...contatoForm, nome: e.target.value })}
+                        placeholder="Ex: Ana Paula"
+                        className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-pet-teal focus:outline-none text-sm font-medium"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-extrabold text-pet-dark uppercase mb-1">
+                        E-mail
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={contatoForm.email}
+                        onChange={(e) => setContatoForm({ ...contatoForm, email: e.target.value })}
+                        placeholder="voce@email.com"
+                        className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-pet-teal focus:outline-none text-sm font-medium"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-extrabold text-pet-dark uppercase mb-1">
+                      Mensagem ou Dúvida
+                    </label>
+                    <textarea
+                      rows={3}
+                      required
+                      value={contatoForm.mensagem}
+                      onChange={(e) => setContatoForm({ ...contatoForm, mensagem: e.target.value })}
+                      placeholder="Escreva aqui como podemos ajudar você e seu pet..."
+                      className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-pet-teal focus:outline-none text-sm font-medium resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-2xl bg-pet-teal hover:bg-pet-teal-hover text-white font-extrabold text-sm transition-colors cursor-pointer"
+                  >
+                    Enviar Mensagem
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="w-full bg-pet-teal text-white mt-auto">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           {/* Coluna 1: Marca */}
           <div>
