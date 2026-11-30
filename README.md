@@ -1,75 +1,60 @@
-# 🐾 Hora do Pet — Sistema Web de Agendamento Veterinário (MVP)
+# 🐾 Hora do Pet — Front-end
 
-Aplicação web Full-Stack desenvolvida para otimizar o agendamento de consultas, estética e exames em clínicas veterinárias e petshops, eliminando filas e reduzindo o estresse dos pets e tutores.
+Interface web da clínica veterinária e pet shop **Hora do Pet**, desenvolvida em **React.js**, **Vite** e **Tailwind CSS v4**, integrada à API RESTful em **Node.js**, **Express** e **MongoDB**.
 
-## 📋 Status do Projeto
+O sistema permite que tutores consultem serviços, gerenciem seus animais de estimação e agendem atendimentos sem filas dentro do horário comercial (08:00 às 19:00), além de oferecer um painel administrativo para a equipe da clínica.
 
-* **Fase Atual:** Consolidação Arquitetural, Modelagem de Dados e Implementação do Front-end (Landing Page e Fundação).
-* **Próxima Sprint:** Início em **19/11/2026** (Integração completa com API REST e banco de dados PostgreSQL).
+---
 
 ## 🛠️ Stack Tecnológica
+- **Core:** React.js + Vite
+- **Estilização:** Tailwind CSS v4
+- **Roteamento:** React Router DOM
+- **Comunicação HTTP:** Axios (com interceptors JWT)
+- **Back-end Integrado:** [HoraDoPet-Backend (Render)](https://horadopet-backend.onrender.com)
 
-* **Front-end:** React.js (Vite), Tailwind CSS v4, React Router DOM, Axios e Lucide Icons.
-* **Back-end:** Node.js com Express (Arquitetura RESTful + Autenticação JWT).
-* **Banco de Dados:** PostgreSQL (Modelagem relacional).
-* **Design & Prototipação:** Figma (Tipografia *Bragan* + *Inter*).
+---
 
-## 🗄️ Modelagem de Dados (PostgreSQL)
+## ✨ Funcionalidades Principais
 
-O banco de dados foi estruturado em quatro entidades principais para garantir integridade referencial e evitar conflitos de horários (*double-booking*):
+### 🌐 Área Pública
+- **Landing Page (`/`):** Apresentação da clínica em Piedade (Jaboatão dos Guararapes - PE), catálogo de serviços com valores e durações informativas (*Consultas & Exames*, *Estética, Banho & Tosa*, *Cirurgias & Especialidades*) e auto-fill direto para agendamento.
+- **Fale Conosco:** Envio público de dúvidas e mensagens diretamente para o painel da clínica (`POST /api/contact`).
+- **Autenticação (`/login`):** Alternância entre Login e Cadastro com validação de senha forte e redirecionamento automático por perfil (`user` ou `admin`).
 
-* **`tutores`:** `id` (PK), `nome`, `email` (UNIQUE), `telefone`, `senha_hash`, `criado_em`.
-* **`pets`:** `id` (PK), `tutor_id` (FK → `tutores.id`), `nome`, `especie`, `raca`, `porte` (`P`, `M`, `G`), `observacoes`.
-* **`servicos`:** `id` (PK), `nome`, `descricao`, `duracao_min`, `preco`, `ativo`.
-* **`agendamentos`:** `id` (PK), `tutor_id` (FK), `pet_id` (FK), `servico_id` (FK), `data_hora_inicio`, `data_hora_fim`, `status` (`PENDENTE`, `CONFIRMADO`, `CONCLUIDO`, `CANCELADO`).
+### 🐶 Área do Tutor (`role: "user"`)
+- **Meus Pets (`/meus-pets`):** Cadastro, edição e remoção de pets vinculados ao tutor, com cancelamento automático de agendamentos futuros caso o pet seja removido.
+- **Agendamento (`/agendar`):** Seleção de serviço (com auto-fill via URL), escolha do pet, consulta dinâmica de horários livres na data desejada (`GET /api/appointments/available`) e suporte a remarcação.
+- **Dashboard (`/dashboard`):** Histórico completo de agendamentos com status em tempo real (*Agendado*, *Concluído*, *Cancelado*), remarcação e cancelamento.
 
-## 🔌 Principais Rotas da API (`/api/v1`)
+### 🛡️ Painel Administrativo (`role: "admin"`)
+- **Agenda Geral (`/admin`):** Listagem de todos os agendamentos da clínica com dados do tutor e do pet, permitindo marcar atendimentos como *Concluído* ou *Cancelado*.
+- **Gestão de Mensagens:** Leitura, marcação como lida e exclusão de mensagens enviadas pelo formulário *Fale Conosco*.
 
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `POST` | `/auth/register` | Cadastro de novo tutor |
-| `POST` | `/auth/login` | Autenticação e geração de token JWT |
-| `GET` / `POST` | `/pets` | Listagem e cadastro de pets do tutor autenticado |
-| `GET` | `/servicos` | Catálogo de serviços ativos com duração e preço |
-| `GET` | `/agendamentos/disponibilidade` | Consulta de horários livres por data e serviço |
-| `POST` | `/agendamentos` | Criação de agendamento com validação de conflito |
-| `PATCH` | `/agendamentos/:id/status` | Atualização de status do atendimento |
+---
 
-## 📁 Estrutura do Front-end
+## 📁 Estrutura de Pastas
 
 ```text
+HoraDoPet-Frontend/
 ├── public/
-│   ├── fonts/              # Fonte customizada Bragan (bragan.otf)
-│   └── images/             # Assets visuais da Landing Page
-└── src/
-    ├── components/         # Componentes reutilizáveis (Navbar, etc.)
-    ├── mocks/              # Payloads JSON simulados para desenvolvimento desacoplado
-    ├── pages/              # Telas da aplicação (Home, Login, Dashboard, MeusPets, Agendar)
-    ├── services/           # Configuração do cliente HTTP (Axios)
-    ├── App.jsx             # Roteamento principal
-    └── index.css           # Configuração do Tailwind CSS v4 e tema (@theme)
-```
-
-## 🚀 Como Executar o Front-end Localmente
-
-1. **Clone o repositório:**
-   ```bash
-   git clone <URL-DO-REPOSITORIO>
-   cd <PASTA-DO-PROJETO>
-   ```
-
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
-
-3. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
-
-4. Acesse no navegador o endereço exibido no terminal (geralmente `http://localhost:5173`).
-
-## 👩‍💻 Autoria
-
-* **Maria Giulia Souza Martins** — Matrícula: `01822824`
+│   └── favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── ConfirmModal.jsx   # Modal de confirmação padronizado
+│   │   ├── CustomSelect.jsx   # Dropdown customizado no design system
+│   │   ├── Navbar.jsx         # Barra de navegação dinâmica por sessão
+│   │   └── PrivateRoute.jsx   # Proteção de rotas autenticadas
+│   ├── pages/
+│   │   ├── Home.jsx           # Landing Page + Serviços + Fale Conosco
+│   │   ├── Login.jsx          # Autenticação e Cadastro
+│   │   ├── Dashboard.jsx      # Histórico, cancelamento e remarcação
+│   │   ├── MeusPets.jsx       # CRUD de pets do tutor
+│   │   ├── Agendar.jsx        # Formulário de agendamento e remarcação
+│   │   └── AdminDashboard.jsx # Painel administrativo da clínica
+│   ├── services/
+│   │   └── api.js             # Instância Axios + interceptors JWT
+│   ├── App.jsx                # Configuração de rotas
+│   └── main.jsx               # Ponto de entrada React
+├── .env.example
+└── package.json
